@@ -24,7 +24,7 @@ dialog{border:0;border-top:7px solid #0a6fb8;border-radius:14px;max-width:420px;
 <dialog id="dlg"><p><b>Apakah Anda sudah mengisi formulir dengan benar?</b></p><p id="sum"></p><button type="button" id="ya">Ya, kirim</button> <button type="button" class="alt" id="cek">Cek lagi</button></dialog>
 <script>
 // GANTI dengan URL aplikasi web Apps Script Anda (berakhiran /exec)
-const API_URL='TEMPEL_URL_APPS_SCRIPT_DI_SINI';
+const API_URL='https://script.google.com/macros/s/AKfycbwS_qpSMqVmPOGXE8YjvDOT0LIJCCrRWfVs4FLDAfkeByaQmCijOST_udO31RCh24huuA/exec';
 async function api(url,opsi){
  const j=await (await fetch(url,opsi)).json().catch(()=>{throw new Error('Server tidak merespons. Periksa API_URL dan izin akses.')});
  if(!j.ok)throw new Error(j.error);return j.data}
