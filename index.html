@@ -66,8 +66,8 @@ const google={script:{get run(){let ok,gagal;const r={
  simpan(d){api(API_URL,{method:'POST',body:JSON.stringify(d)}).then(ok,gagal)}};return r}}};
 const $=s=>document.querySelector(s),f=$('#f'),say=t=>{$('#msg').textContent=t;};
 const up=v=>v.toUpperCase(),title=v=>v.replace(/(^|[\s.\/(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()),num=n=>v=>v.replace(/\D/g,'').slice(0,n);
-const G=[['Data Calon Murid','#0a6fb8',[['nama','Nama lengkap',up],['tempat','Tempat lahir',up],['lahir','Tanggal lahir',0,'type="date"'],['jk','Jenis kelamin',0,['Laki-laki','Perempuan']],['nik','NIK (16 digit)',num(16),'inputmode="numeric" pattern="\\d{16}" title="NIK harus 16 digit"'],['nisn','NISN',v=>v.startsWith('-')?'-':num(10)(v),'pattern="-|\\d{10}" title="10 digit atau tanda -"'],['hp','No. HP/WA Aktif (08xxx)',num(13),'type="tel" inputmode="numeric" pattern="08\\d{8,11}" title="Diawali 08, 10 sampai 13 digit"']]],
-['Sekolah Asal','#078a45',[['sekolah','Asal sekolah',up],['alsek','Alamat sekolah asal',title]]],
+const G=[['Data Calon Murid','#0a6fb8',[['nama','Nama Lengkap',up],['tempat','Tempat Lahir',up],['lahir','Tanggal Lahir',0,'type="date"'],['jk','Jenis Kelamin',0,['Laki-laki','Perempuan']],['nik','NIK (isikan 16 digit yang sesuai)',num(16),'inputmode="numeric" pattern="\\d{16}" title="NIK harus 16 digit"'],['nisn','NISN',v=>v.startsWith('-')?'-':num(10)(v),'pattern="-|\\d{10}" title="10 digit atau tanda -"'],['hp','No. HP/WA Aktif (08xxx)',num(13),'type="tel" inputmode="numeric" pattern="08\\d{8,11}" title="Diawali 08, 10 sampai 13 digit"']]],
+['Sekolah Asal','#078a45',[['sekolah','Asal Sekolah Sebelumnya',up],['alsek','Alamat Sekolah Asal',title]]],
 ['Alamat Sesuai KK','#c62828',[['prov','Provinsi',0,[]],['kab','Kabupaten/Kota',0,[]],['kec','Kecamatan',0,[]],['desa','Desa/Kelurahan',0,[]],['dusun','Dusun',title,'disabled'],['rt','RT',num(3),'inputmode="numeric"'],['rw','RW',num(3),'inputmode="numeric"'],['pos','Kode Pos',0,'readonly tabindex="-1"']]],
 ['Orang Tua','#06335f',[['ayah','Nama Ayah',up],['ibu','Nama Ibu',up]]],
 ['Prestasi (opsional) jika tidak ada isi dengan tanda -','#8a5a00',[['prestasi','Prestasi',0,'']]]];
