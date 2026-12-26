@@ -75,7 +75,7 @@ const F=G.flatMap(g=>g[2]),E=f.elements,W=['prov','kab','kec','desa'];
 f.innerHTML=G.map(([t,c,a])=>`<fieldset style="--c:${c}"><h3>${t}</h3>${a.map(([k,l,,x])=>`<label>${l}${Array.isArray(x)?`<select name="${k}" required><option value="">Pilih</option>${x.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${k}" ${k=='prestasi'?'':'required'} ${x||''}>`}</label>`).join('')}</fieldset>`).join('')+'<div class="aksi"><button>Kirim Form Pendaftaran Awal</button><button type="reset" class="alt" onclick="document.getElementById(\'msg\').textContent=\'\'">Kosongkan</button></div>';
 E.hp.insertAdjacentHTML('afterend','<span class="catatan">Pastikan nomor WA aktif agar bisa bergabung ke grup WA SPMB sekolah.</span>');
 E.alsek.insertAdjacentHTML('afterend','<span class="info">Jawa Timur: terisi otomatis setelah sekolah dipilih. Luar Jawa Timur: ketik manual, contoh: Jl. Ahmad Yani - Pronojiwo No. 45 Pronojiwo</span>');
-E.prestasi.placeholder='Tulis prestasi Anda';
+E.prestasi.placeholder='Tulis prestasi Anda jika ada, jika tidak ada isi dengan tanda -';
 E.prestasi.insertAdjacentHTML('afterend','<span class="info">Contoh penulisan: Juara 1 lomba lari 100m putra antar-SMP tingkat kabupaten</span>');
 if(LINK_GRUP_WA)$('#grup').href=LINK_GRUP_WA;else{$('#grup').textContent='Tautan grup segera tersedia';$('#grup').classList.add('belum')}
 const data={};
