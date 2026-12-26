@@ -70,12 +70,12 @@ const G=[['Data Calon Murid','#0a6fb8',[['nama','Nama lengkap',up],['tempat','Te
 ['Sekolah Asal','#078a45',[['sekolah','Asal sekolah',up],['alsek','Alamat sekolah asal',title]]],
 ['Alamat Sesuai KK','#c62828',[['prov','Provinsi',0,[]],['kab','Kabupaten/Kota',0,[]],['kec','Kecamatan',0,[]],['desa','Desa/Kelurahan',0,[]],['dusun','Dusun',title,'disabled'],['rt','RT',num(3),'inputmode="numeric"'],['rw','RW',num(3),'inputmode="numeric"'],['pos','Kode Pos',0,'readonly tabindex="-1"']]],
 ['Orang Tua','#06335f',[['ayah','Nama Ayah',up],['ibu','Nama Ibu',up]]],
-['Prestasi (opsional)','#8a5a00',[['prestasi','Prestasi',0,'']]]];
+['Prestasi (opsional) jika tidak ada isi dengan tanda -','#8a5a00',[['prestasi','Prestasi',0,'']]]];
 const F=G.flatMap(g=>g[2]),E=f.elements,W=['prov','kab','kec','desa'];
 f.innerHTML=G.map(([t,c,a])=>`<fieldset style="--c:${c}"><h3>${t}</h3>${a.map(([k,l,,x])=>`<label>${l}${Array.isArray(x)?`<select name="${k}" required><option value="">Pilih</option>${x.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${k}" ${k=='prestasi'?'':'required'} ${x||''}>`}</label>`).join('')}</fieldset>`).join('')+'<div class="aksi"><button>Kirim Form Pendaftaran Awal</button><button type="reset" class="alt" onclick="document.getElementById(\'msg\').textContent=\'\'">Kosongkan</button></div>';
 E.hp.insertAdjacentHTML('afterend','<span class="catatan">Pastikan nomor WA aktif agar bisa bergabung ke grup WA SPMB sekolah.</span>');
 E.alsek.insertAdjacentHTML('afterend','<span class="info">Jawa Timur: terisi otomatis setelah sekolah dipilih. Luar Jawa Timur: ketik manual, contoh: Jl. Ahmad Yani - Pronojiwo No. 45 Pronojiwo</span>');
-E.prestasi.placeholder='Tulis prestasi Anda jika ada, jika tidak ada isi dengan tanda -';
+E.prestasi.placeholder='Tulis prestasi Anda';
 E.prestasi.insertAdjacentHTML('afterend','<span class="info">Contoh penulisan: Juara 1 lomba lari 100m putra antar-SMP tingkat kabupaten</span>');
 if(LINK_GRUP_WA)$('#grup').href=LINK_GRUP_WA;else{$('#grup').textContent='Tautan grup segera tersedia';$('#grup').classList.add('belum')}
 const data={};
